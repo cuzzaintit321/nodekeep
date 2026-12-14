@@ -101,8 +101,8 @@ def auth(credentials: HTTPBasicCredentials | None = Depends(security)):
     password = os.getenv("ADMIN_PASSWORD", "")
     if not user or len(password) < 16:
         raise HTTPException(503, "Administrator credentials have not been configured")
-    if (not credentials or not hmac.compare_digest(credentials.username, user)
-            or not hmac.compare_digest(credentials.password, password)):
+    if (not credentials or not hmac.compare_digest(credentials.username.encode("utf-8"), user.encode("utf-8"))
+            or not hmac.compare_digest(credentials.password.encode("utf-8"), password.encode("utf-8"))):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,
                             detail="Administrator login required",
                             headers={"WWW-Authenticate": 'Basic realm="Nodekeep operator"'})
@@ -208,7 +208,7 @@ def send_alert(subject, content):
     hostname=os.environ["SMTP_HOST"]
     port=int(os.getenv("SMTP_PORT","587"))
     if os.getenv("SMTP_SSL","").lower() in ("1","true","yes"):
-        server = smtplib.SMTP_SSL(hostname,port,timeout=10)
+        server = smtplib.SMTP_SSL(hostname,port,timeout=10,context=ssl.create_default_context())
     else:
         server = smtplib.SMTP(hostname,port,timeout=10)
     try:
