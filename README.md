@@ -97,3 +97,7 @@ If the name is already taken in your account, use `gh repo create nodekeep-remot
 Original proprietary material is reserved to Jason Paul Edwards. Commercial use, redistribution, resale and white-label licensing require prior written authorization and agreed licensing fees, except where existing licenses, applicable law or GitHub terms permit otherwise. Third-party materials retain their respective licenses.
 
 For pricing and licensing inquiries, visit [jasonpauledwards.com](https://jasonpauledwards.com/). See [LICENSE](LICENSE) for applicable terms.
+
+## automated validation
+
+[CI workflow](https://github.com/cuzzaintit321/nodekeep/actions/workflows/tests.yml): Python regression tests and Docker image build; live SMTP and deployment require separate checks.
