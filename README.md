@@ -2,6 +2,8 @@
 
 # Nodekeep — Remote Website Monitoring & Operations
 
+[![Automated checks](https://github.com/cuzzaintit321/nodekeep/actions/workflows/tests.yml/badge.svg)](https://github.com/cuzzaintit321/nodekeep/actions/workflows/tests.yml)
+
 A **working, self-hosted single-operator managed-services application**, not a fictional dashboard. Built with FastAPI, SQLite, a DNS-pinned HTTPS probe, incident management, optional email alerts, and a responsive private admin panel.
 
 ### What actually works
@@ -17,6 +19,17 @@ A **working, self-hosted single-operator managed-services application**, not a f
 - Backup script using SQLite's online backup API.
 
 **Limits:** This is an operational MVP for one trusted owner, **not** a production-hardened multi-tenant MSP/SaaS service, full RMM platform, payment gateway, or security product. No client agents, patch management, backup verification, 24/7 escalation, self-service customer accounts, real invoicing, SLA guarantees, or multi-region synthetic checks. Do not promise those features to customers. HTTP checks alone do not prove whole-app health. Run behind an SSH tunnel or independently reviewed TLS + access-control gateway. Use independently hosted probes for sites hosted behind your home Spectrum router to avoid NAT loopback false failures. Third-party domain owners must authorize your checks.
+
+## Engineering overview
+
+An operator-managed monitoring service built around authorized HTTP(S) probes, persistent results and incident transitions. Public-address validation, bounded checks, alert configuration and database recovery are distinct operational concerns in this single-owner MVP.
+
+**Source map**
+
+- [`app`](app) — Monitoring service and dashboard.
+- [`compose.yaml`](compose.yaml) — Deployment configuration.
+- [`scripts`](scripts) — Operational utilities.
+- [`tests`](tests) — Regression coverage.
 
 ## Install on `yeet` (without touching Reboot Syndicate)
 
