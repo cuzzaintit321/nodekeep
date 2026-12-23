@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Nodekeep">
+  <rect width="32" height="32" rx="7" fill="#0c131e"/>
+  <rect x="6" y="13" width="5" height="12" rx="2.5" transform="rotate(24 8.5 19)" fill="#48d9ca"/>
+  <rect x="13.5" y="6" width="5" height="20" rx="2.5" transform="rotate(24 16 16)" fill="#55a0fa"/>
+  <rect x="21" y="6" width="5" height="12" rx="2.5" transform="rotate(24 23.5 12)" fill="#8fe7a8"/>
+</svg>
