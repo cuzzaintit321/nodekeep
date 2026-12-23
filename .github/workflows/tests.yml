@@ -1,7 +1,14 @@
 name: Application tests
+
 on: [push, pull_request, workflow_dispatch]
+
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-24.04
@@ -11,6 +18,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -r requirements.txt httpx
-      - run: python -m unittest discover -s tests -v
-      - run: docker build -t nodekeep-ci .
+          cache: pip
+      - name: Install runtime and audit dependencies
+        run: pip install -r requirements.txt httpx ruff bandit pip-audit
+      - name: Lint Python sources
+        run: ruff check app tests
+      - name: Run Bandit SAST scan
+        run: bandit -r app
+      - name: Audit Python dependencies
+        run: pip-audit -r requirements.txt
+      - name: Run unit and security regression tests
+        env:
+          ADMIN_USER: operator
+          ADMIN_PASSWORD: TemporaryTestPassword12345
+        run: python -m unittest discover -s tests -v
+      - name: Validate Docker Compose configuration
+        run: docker compose config -q
+      - name: Build production container image
+        run: docker build -t nodekeep-ci .
