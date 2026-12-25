@@ -20,7 +20,7 @@ jobs:
           python-version: '3.12'
           cache: pip
       - name: Install runtime and audit dependencies
-        run: pip install -r requirements.txt httpx ruff bandit pip-audit
+        run: pip install -r requirements.txt ruff bandit pip-audit
       - name: Lint Python sources
         run: ruff check app tests
       - name: Run Bandit SAST scan
