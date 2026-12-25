@@ -128,7 +128,7 @@ Before serving multiple real paying clients, add proper access-control roles, in
 
 ## Tests & Quality Checks
 
-With Python 3.11+ and development tools installed (`pip install -r requirements.txt httpx ruff bandit pip-audit`):
+With Python 3.11+ and development tools installed (`pip install -r requirements.txt ruff bandit pip-audit`):
 
 ```bash
 ruff check app tests
